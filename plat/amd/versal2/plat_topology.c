@@ -12,6 +12,16 @@
 
 #include <plat_private.h>
 
+#if VERSAL2_VARIANT == 14
+static const uint8_t plat_power_domain_tree_desc[] = {
+	/* Number of root nodes */
+	1,
+	/* Number of clusters */
+	PLATFORM_CLUSTER_COUNT,
+	/* Number of children for the only cluster node */
+	PLATFORM_CORE_COUNT_PER_CLUSTER,
+};
+#elif VERSAL2_VARIANT == 42
 static const uint8_t plat_power_domain_tree_desc[] = {
 	/* Number of root nodes */
 	1,
@@ -26,9 +36,9 @@ static const uint8_t plat_power_domain_tree_desc[] = {
 	/* Number of children for the fourth cluster node */
 	PLATFORM_CORE_COUNT_PER_CLUSTER,
 };
+#endif
 
 const uint8_t *plat_get_power_domain_tree_desc(void)
 {
 	return plat_power_domain_tree_desc;
 }
-

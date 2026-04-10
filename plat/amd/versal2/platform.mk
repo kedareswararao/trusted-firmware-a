@@ -1,6 +1,6 @@
 # Copyright (c) 2018-2022, Arm Limited and Contributors. All rights reserved.
 # Copyright (c) 2021-2022, Xilinx, Inc. All rights reserved.
-# Copyright (c) 2022-2025, Advanced Micro Devices, Inc. All rights reserved.
+# Copyright (c) 2022-2026, Advanced Micro Devices, Inc. All rights reserved.
 #
 # SPDX-License-Identifier: BSD-3-Clause
 
@@ -29,6 +29,11 @@ IPI_CRC_CHECK := 0
 GIC_ENABLE_V4_EXTN :=  0
 GICV3_SUPPORT_GIC600 := 1
 TFA_NO_PM := 0
+
+# Select the die topology variant at build time.
+# 42 (default): 4 clusters x 2 cores; 14: the 2VM3654 die, 1 cluster x 4 cores.
+VERSAL2_VARIANT ?= 42
+$(eval $(call add_define_val,VERSAL2_VARIANT,$(VERSAL2_VARIANT)))
 CPU_PWRDWN_SGI ?= 6
 $(eval $(call add_define_val,CPU_PWR_DOWN_REQ_INTR,ARM_IRQ_SEC_SGI_${CPU_PWRDWN_SGI}))
 
